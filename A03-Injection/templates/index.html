@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}SimpleBlog: All Posts{% endblock %}
+
+{% block content %}
+  <!-- Header section dengan Add Post dan Search -->
+  <div class="bg-light p-4 rounded mb-4 shadow-sm">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <form class="d-flex w-100 w-md-auto" action="/search" method="get">
+        <input type="text" name="query" class="form-control form-control-sm me-2" placeholder="Search posts..." required>
+        <button class="btn btn-outline-primary btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Daftar postingan -->
+  {% for post in posts %}
+    <div class="card mb-4 shadow-sm border-0">
+      <div class="card-body">
+        <h4 class="card-title fw-bolder">{{ post.title }}</h4>
+        <p class="card-text text-muted small">
+          by <strong>{{ post.author }}</strong> on {{ post.date }}
+        </p>
+        <p class="card-text">
+          {{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}
+        </p>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <div></div>
+          <div class="d-flex gap-2 ms-auto">
+            <a href="/posts?post={{ post.id }}" class="btn btn-primary btn-sm">Read More</a>
+            {% if session.username %}
+              <a href="/posts/edit?post={{ post.id }}" class="btn btn-warning btn-sm">Edit</a>
+              <a href="/posts/delete?post={{ post.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Yakin?');">Delete</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No posts yet.</div>
+  {% endfor %}
+{% endblock %}

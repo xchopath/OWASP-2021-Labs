@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Add Post{% endblock %}
+
+{% block content %}
+  <div class="card shadow-sm border-0 mb-5">
+    <div class="card-body">
+      <div class="card-title mb-4">📝 New Post</div>
+      <form method="POST">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" id="title" name="title" placeholder="Enter a catchy title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="content" class="form-label">Content</label>
+          <textarea id="content" name="content" rows="8" class="form-control" placeholder="Write your content here... (try {{ 7*7 }})" required></textarea>
+        </div>
+        <button class="btn btn-success">
+          <i class="bi bi-upload"></i> Publish
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

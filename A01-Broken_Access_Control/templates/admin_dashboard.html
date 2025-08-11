@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <!-- Sidebar -->
+    <div class="list-group">
+      <a href="#" class="list-group-item list-group-item-action active">Dashboard</a>
+      <a href="#" class="list-group-item list-group-item-action">User Management</a>
+      <a href="#" class="list-group-item list-group-item-action">System Logs</a>
+      <a href="#" class="list-group-item list-group-item-action">Settings</a>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <!-- Main content -->
+    <h2>Welcome back, "{{ user.username }}" to Admin Dashboard 👑</h2>
+    <p class="text-muted">Role: <strong>{{ user.role }}</strong></p>
+
+    <div class="alert alert-warning">⚠️ It contains confidential information about all employees and the system.</div>
+
+    <div class="row my-4">
+      <div class="col-md-4">
+        <div class="card text-bg-primary mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Data Records</h5>
+            <p class="card-text fs-3">47</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-bg-success mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Online Sessions</h5>
+            <p class="card-text fs-3">3</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-bg-danger mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Pending Reports</h5>
+            <p class="card-text fs-3">21</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

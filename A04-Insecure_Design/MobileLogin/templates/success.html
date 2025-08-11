@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}Berhasil Login{% endblock %}
+
+{% block content %}
+<div class="card p-4 mobile-card text-center">
+  <h3 class="text-success">Login Berhasil</h3>
+  <p class="mt-3">Anda Login sebagai <strong>{{ session.phone }}</strong></p>
+  <a href="/mobile-login" class="btn btn-outline-primary w-100 mt-3">Kembali</a>
+</div>
+{% endblock %}

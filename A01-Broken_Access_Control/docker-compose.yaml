@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8001:5000"
+    depends_on:
+      - db
+    environment:
+      - FLASK_ENV=development
+    volumes:
+      - .:/app
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: broken_access_lab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+

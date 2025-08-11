@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, <b>{{ user.username }}</b>!</h2>
+<p>Your role is <strong>{{ user.role }}</strong></p>
+<a class="btn btn-info" href="{{ url_for('user_profile', user_id=user.id) }}">View My Profile</a>
+{% endblock %}
